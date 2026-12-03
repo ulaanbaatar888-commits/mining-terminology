@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Уул уурхайн нэр томьёоны интерактив</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: research instrument shown at a conference, exact and calm
+   IDEA a mine's blast-pattern sheet: concepts as charged holes on a bench, variants as satellite charges
+   PICTURE live network of 19 concepts, size = usage, heat = entropy Hc, satellites = non-dominant variants
+   COLOUR malachite band (Erdenet copper ore) ground, white ink, copper for spread, red for discouraged, amber for allowed
+   TYPE Inter Tight 800 + Inter (full Mongolian Cyrillic)
+   LAYOUT laptop: title + figures across, graph left, concept card right; phone: title, graph, card stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1c1a);--ink:light-dark(#10201f,#e6f1ee);--mut:light-dark(#5b6d6a,#9fb4b0);--line:light-dark(#d9e3e0,#21403c);--mal:light-dark(#0b5a50,#57b8a8);--cu:light-dark(#b8561f,#ef8a4c);--red:light-dark(#c42f3c,#ff7079);--am:light-dark(#a87508,#e7b743);--ok:light-dark(#0b7a5e,#5fd0ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(28px,3.6vw,44px);font-weight:800;text-wrap:balance;max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:800;text-wrap:balance;max-width:30ch}
+h3{font-size:18px;font-weight:700}
+p{margin:.5em 0;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:#0b3d38;color:#eaf5f2;--hl:rgba(234,245,242,.72);--hline:rgba(234,245,242,.16);--hpan:#0f4a44}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
+.auth{font:800 clamp(18px,1.8vw,22px)/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 2px;color:#fff}
+.kick{font-size:14px;color:var(--hl);margin:0 0 14px}
+.lead{font-size:18px;color:var(--hl);margin:10px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:2px;border-top:1px solid var(--hline)}
+.figs div{padding:10px 8px 0}
+.figs b{display:block;font:800 clamp(24px,2.6vw,34px)/1 "Inter Tight",Inter,sans-serif;white-space:nowrap}
+.figs span{font-size:13px;color:var(--hl)}
+.stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.fig{position:relative;min-height:540px;border-radius:6px;background:radial-gradient(ellipse at 50% 45%,#11544c 0%,#0b3d38 70%)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:#0b3d38;stroke-width:4px;fill:#eaf5f2;font:600 13px Inter,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--hl);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.heat{display:inline-block;width:70px;height:10px;border-radius:5px;background:linear-gradient(90deg,#cfe6df,#f08a4b);vertical-align:0;margin:0 5px}
+.card{background:var(--hpan);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:24px;font-weight:800}
+.card .def{font-size:15px;color:var(--hl);margin:0}
+.mini{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--hl)}
+.mini b{color:#fff;font-size:18px;font-family:"Inter Tight",sans-serif;margin-right:4px}
+.vt{width:100%;border-collapse:collapse;font-size:14px}
+.vt td{padding:6px 4px;border-top:1px solid var(--hline);vertical-align:middle}
+.vt td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);min-width:50px}
+.bar>i{display:block;height:100%;border-radius:4px;background:#f08a4b}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.s-rec{background:#cfe6df;color:#0b3d38}.s-alw{background:#f2c14e;color:#3a2a00}.s-no{background:#ff7079;color:#3a0006}.s-tbd{background:rgba(255,255,255,.16);color:#eaf5f2}
+.tag{font:700 11px Inter,sans-serif;border:1px solid var(--hline);border-radius:4px;padding:0 4px;margin-left:6px;color:var(--hl)}
+.rel{display:flex;flex-wrap:wrap;gap:6px}
+.rel button,.btn{font:600 14px Inter,sans-serif;min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid var(--hline);background:transparent;color:inherit;cursor:pointer}
+.rel button:hover{background:rgba(255,255,255,.1)}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+.hero .note{color:var(--hl)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:18px}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:18px}
+textarea{width:100%;min-height:250px;font:16px/1.6 Inter,sans-serif;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
+.out{border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:250px;line-height:1.9}
+mark{border-radius:3px;padding:1px 2px;color:inherit;cursor:help}
+mark.rec{background:color-mix(in srgb,var(--ok) 22%,transparent);box-shadow:inset 0 -2px var(--ok)}
+mark.alw{background:color-mix(in srgb,var(--am) 25%,transparent);box-shadow:inset 0 -2px var(--am)}
+mark.no{background:color-mix(in srgb,var(--red) 22%,transparent);box-shadow:inset 0 -2px var(--red)}
+.score{display:flex;gap:22px;flex-wrap:wrap;margin:12px 0}
+.score b{display:block;font:800 30px/1 "Inter Tight",sans-serif}
+.score span{font-size:13px;color:var(--mut)}
+.fl{list-style:none;padding:0;margin:8px 0 0;font-size:15px}
+.fl li{padding:7px 0;border-top:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border-color:var(--line);background:var(--bg)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri{background:var(--mal);border-color:var(--mal);color:#fff}
+.rows{margin-top:14px}
+.row{display:grid;grid-template-columns:10.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.row .tr{height:14px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:3px}
+.row .tr i{display:block;height:100%;border-radius:3px;background:var(--cu)}
+.row .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig2{position:relative;min-height:300px}
+.fig2>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig2 text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.scroll{overflow-x:auto}
+table.mx{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+.mx th,.mx td{padding:7px 6px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left;white-space:normal}
+.mx th{font-weight:600;color:var(--mut);font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:2px;margin-top:16px}
+.steps div{padding:14px;background:color-mix(in srgb,var(--mal) 8%,var(--bg));border-top:3px solid var(--line)}
+.steps div.on{border-top-color:var(--mal)}
+.steps b{display:block;font-family:"Inter Tight",sans-serif;margin-bottom:4px}
+.steps small{font-size:13px;color:var(--mut)}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:36px}
+#js{min-height:220px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+@media(max-width:900px){.stage,.top{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}}
+@media(max-width:720px){.two,.chk{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7.5em minmax(0,1fr) 6.5em;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <p class="auth">Доктор Б.Улаанбаатар</p>
+    <p class="kick">ШУТИС, Геологи, уул уурхайн сургууль, Уурхайн технологийн тэнхим</p>
+    <h1>Уул уурхайн нэр томьёоны интерактив</h1>
+    <p class="lead" id="headline">Өрөмдлөг-тэсэлгээ: 19 ухагдахууны 12 нь хувилбартай</p>
+   </div>
+   <div class="figs" id="figs"></div>
+  </div>
+  <div class="stage">
+   <div>
+    <div class="fig" id="net" role="img" aria-label="Ухагдахууны сүлжээ"></div>
+    <div class="legend">
+     <span>Бөмбөлгийн хэмжээ: хэрэглээний тоо</span>
+     <span>Hc 0<span class="heat"></span>1</span>
+     <span><i style="background:#f2c14e"></i>зөвшөөрөгдөх</span>
+     <span><i style="background:#ff7079"></i>хэрэглэхийг зөвлөхгүй</span>
+     <span><i style="background:rgba(255,255,255,.35)"></i>статус тогтоогоогүй</span>
+    </div>
+   </div>
+   <aside class="card" id="card" aria-live="polite"></aside>
+  </div>
+  <p class="note">Ухагдахуун дээр дарж хувилбар, давтамж, норматив статусыг харна. Норматив статус ба тодорхойлолт нь санал (хэлэлцүүлэгт).</p>
+ </div>
+</section>
+
+<section class="band" id="check">
+ <div class="wrap">
+  <h2>Нэр томьёо шалгагч: бичвэр дэх хэрэглэхийг зөвлөхгүй хувилбарыг шууд илрүүлнэ</h2>
+  <p>Ямар ч бичвэр (паспорт, заавар, дипломын ажил) буулгахад сангийн 34 хувилбарыг тийн ялгалын нөхцөлтэй нь хайж, норматив статусаар будна.</p>
+  <div class="chk">
+   <div>
+    <label for="tx" class="note">Бичвэр (доорх нь зохиомол жишээ)</label>
+    <textarea id="tx"></textarea>
+    <div class="btns"><button class="btn" id="bClear" type="button">Цэвэрлэх</button><button class="btn" id="bSample" type="button">Жишээ бичвэр</button><button class="btn pri" id="bCopy" type="button">Тайланг хуулах</button></div>
+   </div>
+   <div>
+    <div class="score" id="score"></div>
+    <div class="out" id="out"></div>
+    <ul class="fl" id="fl"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="corpus" style="background:color-mix(in srgb,var(--cu) 7%,var(--bg))">
+ <div class="wrap">
+  <h2>Хуримтлагдах корпус: оруулсан бичвэр бүр сангийн тоог нэмж баяжуулна</h2>
+  <p>Бичвэр буулгах эсвэл .txt, .docx файл оруулахад тоолол үндсэн 240 мянган үгийн корпус дээр нэмэгдэж, сүлжээ, pcv, Hc, Zipf шууд шинэчлэгдэнэ. Оруулсан баримт хадгалагдаж, дараагийн удаа хуудас нээхэд үргэлжлэн хуримтлагдана.</p>
+  <p class="note" id="cmode">Хадгалах сантай холбогдож байна…</p>
+  <div class="two" style="align-items:end">
+   <div class="fig2" id="grow" style="min-height:220px" role="img" aria-label="Корпусын өсөлт"></div>
+   <div class="score" id="cfig"></div>
+  </div>
+  <div class="chk">
+   <div>
+    <label for="cx" class="note">Бичвэр буулгах</label>
+    <textarea id="cx" style="min-height:160px" placeholder="Онлайн өгүүлэл, хууль, тайлангийн текстийг энд буулгана"></textarea>
+    <input id="cname" class="btn" style="width:100%;margin-top:8px;border-radius:6px;font-weight:400" placeholder="Эх сурвалжийн нэр (заавал биш), жишээ нь: legalinfo.mn, 2019 оны дүрэм" aria-label="Эх сурвалжийн нэр">
+    <div class="btns">
+     <select id="ctype" class="btn" aria-label="Бичвэрийн төрөл"></select>
+     <button class="btn pri" id="cAdd" type="button">Корпуст нэмэх</button>
+     <label class="btn" for="cfile" style="display:inline-flex;align-items:center">Файл сонгох</label>
+     <input id="cfile" type="file" accept=".txt,.docx,.md,.csv" multiple style="position:absolute;width:1px;height:1px;opacity:0">
+    </div>
+    <p class="note" id="cmsg"></p>
+    <div id="sug" hidden style="border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:8px">
+     <b>Корпусыг баяжуулахад хувь нэмэр оруулах</b>
+     <p class="note" style="margin:4px 0 8px">Таны оруулсан бичвэр зөвхөн таны дэлгэцэнд тооцогдож байна. Нийтийн санд нэмүүлэх бол багцыг хуулж, эх сурвалжийн хамт ulaanbaatar888@must.edu.mn хаягаар илгээнэ үү. Судлаач шалгаж баталсны дараа санд нэмэгдэнэ. Хувийн мэдээлэл, нууц баримт бүхий бичвэр бүү илгээгээрэй.</p>
+     <button class="btn pri" id="cPack" type="button">Санал болгох багц хуулах</button>
+    </div>
+    <details id="imp" hidden style="margin-top:10px">
+     <summary>Санал болгосон багц импортлох (эзэмшигч)</summary>
+     <textarea id="impx" style="min-height:120px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace" spellcheck="false" placeholder="Ирсэн багцыг энд буулгана"></textarea>
+     <div class="btns"><button class="btn pri" id="cImp" type="button">Шалгаад санд нэмэх</button><span class="note" id="impmsg"></span></div>
+    </details>
+    <div class="btns"><button class="btn" id="vAcc" type="button" aria-pressed="true">Хуримтлагдсан корпусаар харах</button><button class="btn" id="vBase" type="button" aria-pressed="false">Зөвхөн үндсэн корпус</button></div>
+    <h3 style="margin-top:16px">Нэмэгдсэн баримтууд</h3>
+    <ul class="fl" id="docs"></ul>
+   </div>
+   <div>
+    <h3>Нэмэгдсэн корпусын давамгай бус хувь, бичвэрийн төрлөөр</h3>
+    <div class="rows" id="cdg"></div>
+    <h3 style="margin-top:18px">Конкорданс (KWIC)</h3>
+    <select id="kv" class="btn" style="margin-top:8px;max-width:100%" aria-label="Хувилбар сонгох"></select>
+    <div class="scroll"><table class="mx" id="kwic"></table></div>
+   </div>
+  </div>
+  <h3 style="margin-top:24px">Нэмэгдсэн корпус дахь хувилбарууд</h3>
+  <div class="scroll"><table class="mx" id="ctab"></table></div>
+  <h3 style="margin-top:24px">Жагсаалтад ороогүй хувилбарын нэр дэвшигч</h3>
+  <p class="note">Сангийн толгой үгтэй (бодис, цул, машин, долгион, блок, тор, бат бөх г.м.) төгссөн боловч жагсаалтад байхгүй, 2-оос олон давтагдсан хэллэг. Мэргэжилтэн шалгаж, хувилбар мөн эсэхийг тогтооно.</p>
+  <ul class="fl" id="cand"></ul>
+ </div>
+</section>
+
+<section class="band" style="background:color-mix(in srgb,var(--mal) 6%,var(--bg))">
+ <div class="wrap">
+  <h2>Үйлдвэрлэлийн баримтад давамгай бус хувилбар хэрэглэх сондгой сурах бичгийнхээс 4.1 дахин их</h2>
+  <div class="two">
+   <div>
+    <h3>Давамгай бус хувилбарын хувь, Dg</h3>
+    <div class="rows" id="dg"></div>
+    <p class="note">Стандарт, эрх зүйн 31.5% нь голчлон нэг хуулийн «тэсэрч дэлбэрэх бодис» (114-өөс 113)-өөс шалтгаалсан.</p>
+   </div>
+   <div>
+    <h3>Сондгойн харьцаа (OR) ба 95%-ийн итгэх завсар, суурь: сурах бичиг</h3>
+    <div class="fig2" id="orf"></div>
+   </div>
+  </div>
+  <h3 style="margin-top:28px">Ухагдахуун ба бичвэрийн төрлөөрх давамгай бус хувилбарын хувь, %</h3>
+  <div class="scroll"><table class="mx" id="mx"></table></div>
+  <p class="note">≈ : 15-р слайдын бөмбөлгөн зургаас ойролцоогоор уншсан; – : хэрэглээ 3-аас бага. Хавсралтын А.1-р хүснэгтээр солино.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>34 хувилбарын зэрэглэл–давтамж: давамгай бус хувилбарууд тархалтын сүүлд төвлөрнө</h2>
+  <div class="fig2" id="zipf" style="min-height:360px;margin-top:14px"></div>
+  <p class="note">Логарифм тэнхлэг. Дүүрэн цэг: давамгай, хөндий цэг: давамгай бус хувилбар. Цэг дээр хулганаа барихад нэр гарна.</p>
+ </div>
+</section>
+
+<section class="band" style="background:color-mix(in srgb,var(--mal) 6%,var(--bg))">
+ <div class="wrap">
+  <h2>Дараагийн шат: дүрэмд суурилсан шалгагчаас машин сургалт руу</h2>
+  <div class="steps" id="steps"></div>
+  <details>
+   <summary>Өгөгдөл засах (А.1-р хүснэгтийг JSON хэлбэрээр оруулах)</summary>
+   <p class="note">Ухагдахуун бүр: name, def, rel (холбоотой ухагдахууны нэр), v: [нэр, төрөл Д/З/С/Б/Т, тоо, статус rec/alw/no/tbd]. Засвар зөвхөн таны хөтөчид хадгалагдана.</p>
+   <textarea id="js" spellcheck="false"></textarea>
+   <div class="btns"><button class="btn pri" id="bApply" type="button">Хэрэглэх</button><button class="btn" id="bReset" type="button">Анхны өгөгдөл</button><button class="btn" id="bCopyJ" type="button">JSON хуулах</button><span class="note" id="jmsg"></span></div>
+  </details>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">
+ Эх сурвалж: Доктор Б.Улаанбаатар (2026). «Уул уурхайн хувилбар нэр томьёог олон төрлийн бичвэрийн корпусаар үнэлэх нь». Корпус: 4 төрлийн 17 баримт, 240 мянган үг. Хувилбарын нийт ба давамгай бус тоо 12-р слайдын зураг, өгүүллийн текстээс; ганц хувилбартай 7 ухагдахууны тоо 13-р слайдын Zipf графикаас ойролцоо (нэр–тоо холбоог А.1-ээр шалгана). «С-хувилбар» гэсэн нэрсийг А.1-ээс оруулна.
+</div></footer>
+
+<script>
+{
+const ORIG=[
+{name:"цооног",def:"Тэсрэх бодисын цэнэг байрлуулахаар уулын цулд өрөмдсөн цилиндр хэлбэрийн нүх.",rel:["цооногийн тор","цэнэг","илүү өрөмдлөг","өрмийн машин","түгжээс"],v:[["цооног","Д",696,"rec"],["скважин","З",3,"no"]]},
+{name:"тэсрэх бодис",def:"Гадны нөлөөгөөр хурдан химийн урвалд орж, их хэмжээний хий, дулаан ялгаруулан тэсрэх бодис буюу хольц.",rel:["цэнэг","хувийн зарцуулалт","цохилтын долгион"],v:[["тэсрэх бодис","Д",296,"rec"],["тэсэрч дэлбэрэх бодис","С",116,"alw"],["ТБ","Т",30,"alw"]]},
+{name:"уулын цул",def:"Байгалийн тогтоцдоо байгаа, ан цав, давхаргажилт бүхий чулуулгийн биет.",rel:["ан цав","ан цавшил","шахалтын бат бөх","бат бөхийн коэффициент","бутлагдал"],v:[["уулын цул","Д",157,"rec"],["массив","З",53,"no"]]},
+{name:"өрмийн машин",def:"Цооног өрөмдөх өөрөө явагч машин.",rel:["цооног"],v:[["өрмийн машин","Д",148,"rec"],["С-хувилбар","С",7,"tbd"]]},
+{name:"мөргөцөг",def:"Ухаж ачих ажил явагдаж буй малталтын гадаргуу.",rel:["тэсэлгээний блок","овор хэтэрсэн чулуулаг"],v:[["мөргөцөг","Д",123,"rec"],["забой","З",6,"no"]]},
+{name:"тэсэлгээний блок",def:"Нэг удаагийн тэсэлгээгээр бутлах доголын хэсэг.",rel:["догол","цооногийн тор","бутлагдал","мөргөцөг"],v:[["тэсэлгээний блок","Д",52,"rec"],["С-хувилбар","С",2,"tbd"]]},
+{name:"илүү өрөмдлөг",def:"Цооногийг доголын улаас доош нэмж өрөмдсөн хэсэг.",rel:["цооног"],v:[["илүү өрөмдлөг","Д",27,"rec"],["С-хувилбар","С",3,"tbd"]]},
+{name:"бат бөхийн коэффициент",def:"Чулуулгийн бат бөхийн харьцангуй үзүүлэлт (f ≈ σш/10, σш МПа-аар).",rel:["шахалтын бат бөх","уулын цул"],v:[["бат бөхийн коэффициент","Д",20,"rec"],["С-хувилбар","С",3,"tbd"],["бат бэхийн коэффициент","Б",2,"no"]]},
+{name:"шахалтын бат бөх",sym:"σш",def:"Чулуулаг нэг тэнхлэгийн шахалтад эвдрэх хязгаарын хүчдэл, σш.",rel:["бат бөхийн коэффициент","уулын цул"],v:[["шахалтын бат бөх","Д",20,"rec"],["шахалтын бат бэх","Б",4,"no"]]},
+{name:"цохилтын долгион",def:"Тэсрэлтээс орчинд тархах, даралт огцом өсдөг долгион.",rel:["тэсрэх бодис","уулын цул"],v:[["цохилтын долгион","Д",19,"rec"],["С-хувилбар","С",1,"tbd"]]},
+{name:"ан цавшил",def:"Уулын цул дахь ан цавын нягтшил, тархалтын түвшин.",rel:["ан цав","уулын цул"],v:[["ан цавшил","Д",14,"rec"],["С-хувилбар 1","С",3,"tbd"],["С-хувилбар 2","С",1,"tbd"]]},
+{name:"цооногийн тор",def:"Цооног хоорондын ба эгнээ хоорондын зайгаар тодорхойлогдох байршлын загвар.",rel:["цооног","тэсэлгээний блок"],v:[["цооногийн тор","Д",5,"rec"],["С-хувилбар","С",2,"tbd"]]},
+{name:"цэнэг",def:"Цооногт байрлуулсан тэсрэх бодисын хэмжээ.",rel:["цооног","тэсрэх бодис","түгжээс"],v:[["цэнэг","Д",552,"rec"]],ap:1},
+{name:"догол",def:"Ил уурхайн ажлын гадаргуу дээрх шат хэлбэрийн давхарга.",rel:["тэсэлгээний блок"],v:[["догол","Д",352,"rec"]],ap:1},
+{name:"хувийн зарцуулалт",def:"1 м³ чулуулгийг бутлахад зарцуулах тэсрэх бодисын хэмжээ, кг/м³.",rel:["тэсрэх бодис","цэнэг","бутлагдал"],v:[["хувийн зарцуулалт","Д",88,"rec"]],ap:1},
+{name:"бутлагдал",def:"Тэсэлгээний дараах чулуулгийн хэсэглэлийн хэмжээний тархалт.",rel:["овор хэтэрсэн чулуулаг","уулын цул","хувийн зарцуулалт"],v:[["бутлагдал","Д",74,"rec"]],ap:1},
+{name:"ан цав",def:"Уулын цулын байгалийн тасралт.",rel:["ан цавшил","уулын цул"],v:[["ан цав","Д",58,"rec"]],ap:1},
+{name:"овор хэтэрсэн чулуулаг",def:"Ачих, тээвэрлэх, бутлах тоноглолын зөвшөөрөгдөх хэмжээнээс том чулуу.",rel:["бутлагдал","мөргөцөг"],v:[["овор хэтэрсэн чулуулаг","Д",34,"rec"]],ap:1},
+{name:"түгжээс",def:"Цэнэгийн дээд хэсгийг дүүргэх идэвхгүй материал.",rel:["цооног","цэнэг"],v:[["түгжээс","Д",29,"rec"]],ap:1}];
+const MX={"цооногийн тор":[0,67,null,null],"тэсрэх бодис":[9,9,37,79],"шахалтын бат бөх":[12,67,25,null],"ан цавшил":[22,25,null,null],"уулын цул":[18,30,29,0],"бат бөхийн коэффициент":[0,39,0,null],"илүү өрөмдлөг":[15,0,25,null],"мөргөцөг":[0,40,0,0],"цохилтын долгион":[25,null,0,null],"тэсэлгээний блок":[8,0,17,null],"өрмийн машин":[9,14,0,0],"цооног":[1,0,2,0]};
+const TYPES=[["Сурах бичиг",34,1773],["Үйлдвэрлэл",54,557],["Эрдэм шинжилгээ",32,302],["Стандарт, эрх зүй",116,368]];
+const OR=[["Сурах бичиг (суурь)",1,1,1],["Үйлдвэрлэл",4.15,1.83,9.42],["Эрдэм шинжилгээ",3.54,1.19,10.51],["Стандарт, эрх зүй",21.8,1.85,257],["Хуулийг хассан",0.63,0.30,1.32]];
+const ST={rec:["зөвлөмжит","s-rec"],alw:["зөвшөөрөгдөх","s-alw"],no:["хэрэглэхийг зөвлөхгүй","s-no"],tbd:["тогтоогоогүй","s-tbd"]};
+const SAMPLE="Тэсэлгээний блокийн массив хэт ан цавшилтай тул скважины торыг 6×6 м болгож багасгав. Цооног бүрт 450 кг тэсрэх бодис цэнэглэж, ТБ-ын хувийн зарцуулалтыг 0.85 кг/м³ байхаар тооцов. Забойн орчимд овор хэтэрсэн чулуулаг их гарсан нь уулын цулын шахалтын бат бэх өндөртэй холбоотой. Тэсэрч дэлбэрэх бодисыг агуулахаас олгохдоо бүртгэл хөтөлнө. Өрмийн машины бүтээмжийг мөргөцөг бүрээр тооцно.";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let C=JSON.parse(JSON.stringify(ORIG));
+try{const s=store.get("termlab-data");if(s)C=JSON.parse(s)}catch(e){}
+let sel=1,nodes=[],anim=0;
+
+function stats(c){const tot=c.v.reduce((a,x)=>a+x[2],0);const k=c.v.length;let H=0;c.v.forEach(x=>{const p=x[2]/(tot||1);if(p>0)H-=p*Math.log(p)});const Hc=k>1?H/Math.log(k):0;const dom=c.v.reduce((a,x)=>x[2]>a[2]?x:a,c.v[0]);return{tot,k,Hc,dom,nd:tot-dom[2]}}
+function figs(){
+ const S=C.map(stats),tot=S.reduce((a,s)=>a+s.tot,0),nv=S.reduce((a,s)=>a+s.k,0),wv=S.filter(s=>s.k>1).length,nd=S.reduce((a,s)=>a+s.nd,0);
+ $("headline").textContent=`Өрөмдлөг-тэсэлгээ: ${C.length} ухагдахууны ${wv} нь хувилбартай. Корпус ${(BASEW+addW()).toLocaleString("en").replace(/,/g," ")} үг, ${ALLDOCS().length} баримт нэмэгдсэн.`;
+ $("figs").innerHTML=[[C.length,"ухагдахуун"],[nv,"хувилбар"],[tot.toLocaleString("mn-MN").replace(/,/g," "),"хэрэглээ"],[Math.round(wv/C.length*100)+"%","хувилбартай"],[(nd/tot*100).toFixed(1)+"%","давамгай бус"]].map(f=>`<div><b>${esc(f[0])}</b><span>${f[1]}</span></div>`).join("");
+}
+function card(){
+ const c=C[sel],s=stats(c);
+ const rows=c.v.slice().sort((a,b)=>b[2]-a[2]).map(x=>`<tr><td>${esc(x[0])}<span class="tag" title="Д давамгай, З зээл үг, С синоним, Б бичлэг, Т товчлол">${esc(x[1])}</span></td><td class="n">${esc(x[2])}</td><td style="width:28%"><div class="bar"><i style="width:${(x[2]/(s.tot||1)*100).toFixed(1)}%"></i></div></td><td><span class="chip ${(ST[x[3]]||ST.tbd)[1]}">${(ST[x[3]]||ST.tbd)[0]}</span></td></tr>`).join("");
+ const m=MX[c.name],tn=["Сурах","Үйлдв.","ЭШ","Ст./эрх"];
+ const mrow=m?`<div class="mini">${m.map((v,i)=>`<span><b>${v==null?"–":"≈"+v+"%"}</b>${tn[i]}</span>`).join("")}</div><div class="note" style="color:var(--hl)">Бичвэрийн төрлөөрх давамгай бус хувь</div>`:"";
+ const rel=(c.rel||[]).map(r=>{const j=C.findIndex(z=>z.name===r);return j<0?"":`<button type="button" data-j="${j}">${esc(r)}</button>`}).join("");
+ $("card").innerHTML=`<h3>${esc(c.name)}${c.sym?" ("+esc(c.sym)+")":""}</h3><p class="def">${esc(c.def||"")}</p>
+ <div class="mini"><span><b>${s.tot}</b>хэрэглээ</span><span><b>${s.k}</b>хувилбар</span><span><b>${s.Hc.toFixed(2)}</b>Hc</span><span><b>${(s.dom[2]/(s.tot||1)*100).toFixed(0)}%</b>давамгай</span></div>
+ <div class="scroll"><table class="vt">${rows}</table></div>${mrow}${c.ap?'<div class="note" style="color:var(--hl)">Тоо ойролцоо (Zipf графикаас).</div>':""}
+ ${rel?`<div><div class="note" style="color:var(--hl);margin-bottom:6px">Холбоотой ухагдахуун</div><div class="rel">${rel}</div></div>`:""}`;
+}
+$("card").addEventListener("click",e=>{const b=e.target.closest("button[data-j]");if(b){sel=+b.dataset.j;card();drawNet()}});
+
+/* network */
+const net=$("net");
+function initNodes(){
+ const W=net.clientWidth||700,H=net.clientHeight||540,sc=Math.min(1,W/760);
+ nodes=C.map((c,i)=>{const s=stats(c),a=i/C.length*Math.PI*2;return{i,x:W/2+Math.cos(a)*40,y:H/2+Math.sin(a)*40,vx:0,vy:0,r:(7+1.25*Math.sqrt(s.tot))*Math.max(.7,sc),s}});
+ const idx=new Map(C.map((c,i)=>[c.name,i]));
+ const E=[];C.forEach((c,i)=>(c.rel||[]).forEach(r=>{const j=idx.get(r);if(j!=null&&j>i&&!E.some(e=>e[0]===i&&e[1]===j))E.push([i,j]);if(j!=null&&j<i&&!E.some(e=>e[0]===j&&e[1]===i))E.push([j,i])}));
+ nodes.E=E;nodes.W=W;nodes.H=H;
+}
+function tick(al){
+ const W=nodes.W,H=nodes.H,L=Math.min(W,H)*.24;
+ for(let a=0;a<nodes.length;a++)for(let b=a+1;b<nodes.length;b++){const p=nodes[a],q=nodes[b];let dx=q.x-p.x,dy=q.y-p.y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),min=p.r+q.r+34;const f=(2600/d2+(d<min?(min-d)*.08:0))*al;dx/=d;dy/=d;p.vx-=dx*f;p.vy-=dy*f;q.vx+=dx*f;q.vy+=dy*f}
+ nodes.E.forEach(([i,j])=>{const p=nodes[i],q=nodes[j];const dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,f=(d-L)*.012*al;p.vx+=dx/d*f;p.vy+=dy/d*f;q.vx-=dx/d*f;q.vy-=dy/d*f});
+ nodes.forEach(n=>{n.vx+=(W/2-n.x)*.004*al;n.vy+=(H/2-n.y)*.006*al;n.vx*=.82;n.vy*=.82;n.x+=n.vx;n.y+=n.vy;const pad=n.r+14;n.x=Math.max(pad+30,Math.min(W-pad-30,n.x));n.y=Math.max(pad,Math.min(H-pad-18,n.y))});
+}
+function drawNet(){
+ if(!nodes.length)return;
+ const W=net.clientWidth,H=net.clientHeight;
+ if(Math.abs(W-nodes.W)>2||Math.abs(H-nodes.H)>2){nodes.forEach(n=>{n.x*=W/nodes.W;n.y*=H/nodes.H});nodes.W=W;nodes.H=H}
+ const col={alw:"#f2c14e",no:"#ff7079",tbd:"rgba(234,245,242,.4)",rec:"#cfe6df"};
+ let g=nodes.E.map(([i,j])=>{const on=i===sel||j===sel;return`<line x1="${nodes[i].x.toFixed(1)}" y1="${nodes[i].y.toFixed(1)}" x2="${nodes[j].x.toFixed(1)}" y2="${nodes[j].y.toFixed(1)}" stroke="${on?"#f08a4b":"rgba(234,245,242,.18)"}" stroke-width="${on?2:1.2}"/>`}).join("");
+ nodes.forEach(n=>{const c=C[n.i],s=n.s,h=Math.round(s.Hc*100);
+  const sats=c.v.filter(x=>x!==s.dom);let sv="";
+  sats.forEach((x,k)=>{const a=-Math.PI/2+(k-(sats.length-1)/2)*.75,rr=3.5+Math.sqrt(x[2])*1.1,d=n.r+5+rr;sv+=`<circle cx="${(n.x+Math.cos(a)*d).toFixed(1)}" cy="${(n.y+Math.sin(a)*d).toFixed(1)}" r="${rr.toFixed(1)}" fill="${col[x[3]]||col.tbd}"><title>${esc(x[0])}: ${x[2]}</title></circle>`});
+  g+=`<g class="nd" data-i="${n.i}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(c.name)}"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.r.toFixed(1)}" style="fill:color-mix(in srgb,#f08a4b ${h}%,#cfe6df)" stroke="${n.i===sel?"#fff":"#0b3d38"}" stroke-width="${n.i===sel?3:1.5}"><title>${esc(c.name)}: ${s.tot} хэрэглээ, Hc ${s.Hc.toFixed(2)}</title></circle>${sv}<text x="${n.x.toFixed(1)}" y="${(n.y+n.r+16).toFixed(1)}" text-anchor="middle">${esc(W<520&&c.name.length>14?c.name.slice(0,13)+"…":c.name)}</text></g>`});
+ net.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+net.addEventListener("click",e=>{const g=e.target.closest(".nd");if(g){sel=+g.dataset.i;card();drawNet()}});
+net.addEventListener("keydown",e=>{const g=e.target.closest(".nd");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sel=+g.dataset.i;card();drawNet()}});
+function runNet(){
+ cancelAnimationFrame(anim);initNodes();
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(still){for(let t=0;t<320;t++)tick(1-t/340);drawNet();return}
+ let t=0;const step=()=>{for(let k=0;k<2;k++)tick(1-t/340),t++;drawNet();if(t<320)anim=requestAnimationFrame(step)};step();
+}
+const roNet=new ResizeObserver(()=>{if(nodes.length)drawNet()});roNet.observe(net);
+
+/* checker */
+const SUF="(?:-?(?:ийнх|ийн|ын|ний|ны|ийг|ыг|г|д|т|ыхаа|ийхээ|аас|ээс|оос|өөс|гаас|гээс|тай|тэй|той|аар|ээр|оор|өөр|гаар|гээр|ууд|үүд|нууд|нүүд|рүү|руу|лүү|луу|ад|эд|од|өд|ы|а|е|ов|ами|н))?";
+function patterns(){const P=[];C.forEach((c,ci)=>{const s=stats(c);c.v.forEach((x,vi)=>{if(/хувилбар/.test(x[0]))return;const words=x[0].trim().split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));const src="(?<![\\p{L}])"+words.join("\\s+")+SUF+"(?![\\p{L}])";P.push({re:new RegExp(src,x[1]==="Т"?"gu":"giu"),c,x,ci,vi,dom:x===s.dom,len:x[0].length})})});return P.sort((a,b)=>b.len-a.len)}
+function check(){
+ const t=$("tx").value,P=patterns(),hits=[];
+ P.forEach(p=>{p.re.lastIndex=0;let m;while((m=p.re.exec(t))){const a=m.index,b=a+m[0].length;if(!hits.some(h=>a<h.b&&b>h.a))hits.push({a,b,p,txt:m[0]})}});
+ hits.sort((x,y)=>x.a-y.a);
+ let html="",pos=0;hits.forEach(h=>{const st=h.p.x[3],cl=st==="no"?"no":st==="alw"?"alw":"rec";html+=esc(t.slice(pos,h.a))+`<mark class="${cl}" title="${esc(h.p.c.name)}: ${(ST[st]||ST.tbd)[0]}">${esc(h.txt)}</mark>`;pos=h.b});html+=esc(t.slice(pos));
+ $("out").innerHTML=html.replace(/\n/g,"<br>")||'<span class="note">Бичвэр оруулна уу.</span>';
+ const n=hits.length,bad=hits.filter(h=>h.p.x[3]==="no"),alw=hits.filter(h=>h.p.x[3]==="alw");
+ const idx=n?Math.round((1-bad.length/n)*100):100;
+ $("score").innerHTML=`<div><b>${n}</b><span>нэр томьёо олдсон</span></div><div><b style="color:var(--red)">${bad.length}</b><span>зөвлөхгүй хувилбар</span></div><div><b style="color:var(--am)">${alw.length}</b><span>зөвшөөрөгдөх</span></div><div><b style="color:var(--mal)">${idx}%</b><span>нэгдмэл байдлын индекс</span></div>`;
+ const seen=new Map();bad.concat(alw).forEach(h=>{const k=h.p.x[0];if(!seen.has(k))seen.set(k,{h,n:0});seen.get(k).n++});
+ $("fl").innerHTML=[...seen.values()].map(({h,n})=>{const rec=stats(h.p.c).dom[0];const st=h.p.x[3];return`<li><span class="chip ${ST[st][1]}">${ST[st][0]}</span> «${esc(h.p.x[0])}» ${n} удаа. ${st==="no"?`«${esc(rec)}» гэж бичихийг санал болгоно.`:h.p.x[1]==="Т"?`Бүтэн нэрийн («${esc(rec)}») дараа хэрэглэнэ.`:`Эрх зүйн бичвэрт хэрэглэнэ; техникийн бичвэрт «${esc(rec)}».`}</li>`}).join("")||(n?'<li>Зөвлөхгүй хувилбар илрээгүй.</li>':"");
+ return{n,bad:bad.length,idx,list:[...seen.values()]};
+}
+let deb;$("tx").addEventListener("input",()=>{clearTimeout(deb);deb=setTimeout(()=>{check();store.set("termlab-text",$("tx").value)},200)});
+$("bClear").onclick=()=>{$("tx").value="";check();$("tx").focus()};
+$("bSample").onclick=()=>{$("tx").value=SAMPLE;check()};
+async function copy(txt,btn){try{await navigator.clipboard.writeText(txt);const o=btn.textContent;btn.textContent="Хуулсан";setTimeout(()=>btn.textContent=o,1400)}catch(e){btn.textContent="Хуулах боломжгүй"}}
+$("bCopy").onclick=e=>{const r=check();copy(`Нэр томьёоны шалгалт: ${r.n} нэр томьёо, зөвлөхгүй ${r.bad}, нэгдмэл байдлын индекс ${r.idx}%\n`+r.list.map(({h,n})=>`- «${h.p.x[0]}» ${n} удаа (${ST[h.p.x[3]][0]}); зөвлөмжит: «${stats(h.p.c).dom[0]}»`).join("\n"),e.currentTarget)};
+
+/* type comparison */
+function dg(){const mx=Math.max(...TYPES.map(t=>t[1]/t[2]));$("dg").innerHTML=TYPES.map(t=>{const p=t[1]/t[2]*100;return`<div class="row"><span>${t[0]}</span><span class="tr"><i style="width:${(t[1]/t[2]/mx*100).toFixed(1)}%"></i></span><span class="v">${p.toFixed(1)}% <span class="note">${t[1]}/${t[2].toLocaleString("en").replace(","," ")}</span></span></div>`}).join("")}
+const orf=$("orf");
+function drawOR(){
+ const W=orf.clientWidth,H=orf.clientHeight,lm=W<520?118:150,rm=20,tm=10,bm=34,lo=Math.log(.2),hi=Math.log(300),X=v=>lm+(Math.log(v)-lo)/(hi-lo)*(W-lm-rm),rh=(H-tm-bm)/OR.length;
+ let g=`<line x1="${X(1)}" y1="${tm}" x2="${X(1)}" y2="${H-bm}" stroke="var(--mut)" stroke-dasharray="3 3"/>`;
+ [.3,1,3,10,30,100,300].forEach(v=>{if(W<520&&(v===.3||v===30||v===300))return;g+=`<text x="${X(v)}" y="${H-bm+20}" text-anchor="middle" style="fill:var(--mut)">${v}</text>`});
+ OR.forEach((o,i)=>{const y=tm+rh*(i+.5),hl=i===1||i===2;g+=`<text x="${lm-10}" y="${y+4}" text-anchor="end">${W<520?o[0].replace(" (суурь)","").replace("Эрдэм шинжилгээ","ЭШ").replace("Стандарт, эрх зүй","Стандарт"):o[0]}</text>`;if(i)g+=`<line x1="${X(o[2])}" y1="${y}" x2="${X(o[3])}" y2="${y}" stroke="${hl?"var(--cu)":"var(--mut)"}" stroke-width="2"/>`;g+=`<circle cx="${X(o[1])}" cy="${y}" r="${i?6:4}" fill="${hl?"var(--cu)":"var(--mut)"}"/>`;if(i)g+=`<text x="${X(o[1])}" y="${y-11}" text-anchor="middle" style="font-weight:600">${o[1]}</text>`});
+ orf.innerHTML=`<svg>${g}</svg>`;
+}
+const roOR=new ResizeObserver(drawOR);roOR.observe(orf);
+function mx(){
+ const cell=v=>v==null?"<td>–</td>":`<td style="background:color-mix(in srgb,var(--cu) ${Math.round(v*.8)}%,transparent)">≈${v}</td>`;
+ $("mx").innerHTML=`<tr><th>Ухагдахуун (нийт)</th><th>Сурах бичиг</th><th>Үйлдвэрлэл</th><th>Эрдэм ш.</th><th>Стандарт, эрх зүй</th></tr>`+Object.keys(MX).map(k=>{const c=C.find(z=>z.name===k);return`<tr><td>${esc(k)} (${c?stats(c).tot:""})</td>${MX[k].map(cell).join("")}</tr>`}).join("");
+}
+/* zipf */
+const zf=$("zipf");
+function drawZipf(){
+ const W=zf.clientWidth,H=zf.clientHeight,V=[];C.forEach(c=>{const s=stats(c);c.v.forEach(x=>V.push({n:x[2],d:x===s.dom,l:x[0],c:c.name}))});V.sort((a,b)=>b.n-a.n);
+ const lm=46,rm=20,tm=14,bm=40,mxN=Math.max(...V.map(v=>v.n)),X=r=>lm+Math.log(r)/Math.log(V.length)*(W-lm-rm),Y=n=>tm+(1-Math.log(n)/Math.log(mxN*1.2))*(H-tm-bm);
+ let g="";[1,10,100].forEach(v=>{g+=`<line x1="${lm}" x2="${W-rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${lm-8}" y="${Y(v)+4}" text-anchor="end" style="fill:var(--mut)">${v}</text>`});
+ [1,10,V.length].forEach(r=>g+=`<text x="${X(r)}" y="${H-bm+22}" text-anchor="middle" style="fill:var(--mut)">${r}</text>`);
+ g+=`<text x="${W-rm}" y="${H-6}" text-anchor="end" style="fill:var(--mut)">зэрэглэл</text><polyline fill="none" stroke="var(--line)" stroke-width="1.5" points="${V.map((v,i)=>X(i+1).toFixed(1)+","+Y(v.n).toFixed(1)).join(" ")}"/>`;
+ const lab=new Set(["цооног","тэсрэх бодис","тэсэрч дэлбэрэх бодис","массив","ТБ","забой"]);
+ V.forEach((v,i)=>{const x=X(i+1),y=Y(v.n);g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${v.d?"var(--mal)":"var(--bg)"}" stroke="${v.d?"var(--mal)":"var(--cu)"}" stroke-width="2"><title>${esc(v.l)} (${esc(v.c)}): ${v.n}</title></circle>`;if(lab.has(v.l)&&!(W<520&&v.l==="ТБ"))g+=`<text x="${x+9}" y="${y-8}" style="font-weight:600;fill:${v.d?"var(--mal)":"var(--cu)"}">${esc(v.l)}</text>`});
+ zf.innerHTML=`<svg>${g}</svg>`;
+}
+const roZ=new ResizeObserver(drawZipf);roZ.observe(zf);
+/* steps */
+$("steps").innerHTML=[["1. Өгөгдөл","Гараар баталгаажсан 3 000 хэрэглээ, 34 хувилбар","Энэ хуудсанд",1],["2. Дүрэмд суурилсан шалгагч","Тийн ялгалтай хайлт, норматив статусаар будах","Энэ хуудсанд",1],["3. Хувилбар илрүүлэх","Корпус дээр сургасан үгийн вектороор жагсаалтад ороогүй нэрийг санал болгох","Онлайн корпус цуглуулсны дараа",0],["4. Ухагдахууныг ялгах","Контекстоор ангилах загвар: «хагарал»-ын төрлийн өөр ухагдахууныг салгах","Сургалтын өгөгдөл: 16 «хагарал»",0],["5. Үнэлгээ","Гар тоололттой харьцуулж precision, recall, F1; эргэлзээтэйг мэргэжилтэн шалгана","Идэвхтэй сургалт",0]].map(s=>`<div class="${s[3]?"on":""}"><b>${s[0]}</b>${s[1]}<br><small>${s[2]}</small></div>`).join("");
+/* data editor */
+function fillJ(){$("js").value=JSON.stringify(BASE,null,1)}
+$("bApply").onclick=()=>{try{const d=JSON.parse($("js").value);if(!Array.isArray(d)||!d.every(c=>c.name&&Array.isArray(c.v)&&c.v.length))throw 0;BASE=JSON.parse(JSON.stringify(d));sel=Math.min(sel,BASE.length-1);store.set("termlab-data",JSON.stringify(d));$("jmsg").textContent="Хэрэглэлээ.";rebuild()}catch(e){$("jmsg").textContent="JSON бүтэц буруу байна."}};
+$("bReset").onclick=()=>{BASE=JSON.parse(JSON.stringify(ORIG));store.del("termlab-data");sel=1;$("js").value=JSON.stringify(BASE,null,1);$("jmsg").textContent="Анхны өгөгдөл сэргэв.";rebuild()};
+$("bCopyJ").onclick=e=>copy($("js").value,e.currentTarget);
+
+/* cumulative corpus */
+const GT=["Сурах бичиг","Үйлдвэрлэл","Эрдэм шинжилгээ","Стандарт, эрх зүй","Онлайн, бусад"];
+const BASEW=240000,TMAX=90000,KS="\u0001";
+let BASE=JSON.parse(JSON.stringify(C)),SHARED=[],LOCAL=[],VIEW="acc",DB=null,canW=null;
+const ALLDOCS=()=>SHARED.concat(LOCAL);
+const addW=()=>VIEW==="acc"?ALLDOCS().reduce((a,d)=>a+(+d.words||0),0):0;
+$("ctype").innerHTML=GT.map((g,i)=>`<option value="${i}"${i===4?" selected":""}>${g}</option>`).join("");
+const wc=t=>(t.match(/[\p{L}\p{N}]+/gu)||[]).length;
+function countText(t){const P=patterns(),hits=[];P.forEach(p=>{p.re.lastIndex=0;let m;while((m=p.re.exec(t))){const a=m.index,b=a+m[0].length;if(!hits.some(h=>a<h.b&&b>h.a))hits.push({a,b,p})}});const counts={};hits.forEach(h=>{const k=h.p.c.name+KS+h.p.x[0];counts[k]=(counts[k]||0)+1});return{counts,hits}}
+function rebuild(){
+ C=JSON.parse(JSON.stringify(BASE));
+ if(VIEW==="acc")ALLDOCS().forEach(d=>{const cn=d.counts&&typeof d.counts==="object"?d.counts:{};Object.keys(cn).forEach(k=>{const [cname,vname]=k.split(KS);const c=C.find(z=>z.name===cname);const v=c&&c.v.find(x=>x[0]===vname);const n=Math.max(0,Math.floor(+cn[k]||0));if(v)v[2]+=n})});
+ all();analyse();
+}
+function docsUI(){
+ const D=ALLDOCS();
+ $("docs").innerHTML=D.map((d,i)=>{const loc=i>=SHARED.length;const dt=d.ts?new Date(+d.ts):null;const ds=dt&&!isNaN(dt)?`${dt.getFullYear()}.${String(dt.getMonth()+1).padStart(2,"0")}.${String(dt.getDate()).padStart(2,"0")}`:"";const n=Object.values(d.counts||{}).reduce((a,b)=>a+(+b||0),0);
+  return`<li style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 14em">${esc(d.name||"Нэргүй")} <span class="note">${esc(GT[+d.g]||GT[4])} · ${(+d.words||0).toLocaleString("en").replace(/,/g," ")} үг · ${n} хэрэглээ${ds?" · "+ds:""}${loc?" · зөвхөн энэ удаад":""}</span></span>${(loc||canW)?`<button class="btn" type="button" data-x="${i}">Хасах</button>`:""}</li>`}).join("")||'<li class="note">Одоогоор нэмэлт баримт алга. Эхний баримтаа оруулна уу.</li>';
+}
+$("docs").addEventListener("click",async e=>{const b=e.target.closest("button[data-x]");if(!b)return;const i=+b.dataset.x;if(i>=SHARED.length){LOCAL.splice(i-SHARED.length,1);sugUI();rebuild();return}const d=SHARED[i];b.disabled=true;try{await DB.collection("corpus").doc(d._id).delete();$("cmsg").textContent="Баримтыг хаслаа."}catch(err){b.disabled=false;$("cmsg").textContent="Хасаж чадсангүй."}});
+async function addDoc(name,t,g){
+ const {counts}=countText(t);const doc={name:String(name).slice(0,200),g,words:wc(t),chars:t.length,counts,text:t.slice(0,TMAX),trunc:t.length>TMAX,ts:Date.now()};
+ if(DB&&canW!==false){try{await DB.collection("corpus").add(doc);return"shared"}catch(e){if(e&&e.code==="quota_exceeded"){$("cmsg").textContent="Хадгалах сангийн багтаамж дүүрсэн. Хуучин баримтаас хасна уу.";return"fail"}if(e&&e.code==="invalid_argument")canW=false;else{$("cmsg").textContent="Хадгалж чадсангүй, дахин оролдоно уу.";return"fail"}}}
+ doc._id="local"+Date.now()+Math.random();LOCAL.push(doc);modeNote();rebuild();return"local";
+}
+$("cAdd").onclick=async()=>{const t=$("cx").value.trim();if(!t){$("cmsg").textContent="Бичвэр хоосон байна.";return}const nm=$("cname").value.trim()||("Буулгасан бичвэр "+(ALLDOCS().length+1));$("cAdd").disabled=true;$("cmsg").textContent="Тоолж, хадгалж байна…";const r=await addDoc(nm,t,+$("ctype").value);$("cAdd").disabled=false;if(r!=="fail"){$("cx").value="";$("cname").value="";$("cmsg").textContent=r==="shared"?"Корпуст нэмэгдлээ. Сүлжээ ба тоо шинэчлэгдэв.":"Энэ удаад нэмэгдлээ (хадгалах эрх байхгүй)."}};
+let zipLib=null;
+function loadZip(){if(window.JSZip)return Promise.resolve(window.JSZip);if(zipLib)return zipLib;zipLib=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";sc.onload=()=>ok(window.JSZip);sc.onerror=()=>no(new Error("JSZip"));document.head.appendChild(sc)});return zipLib}
+async function readFile(f){if(/\.docx$/i.test(f.name)){const Z=await loadZip();const z=await Z.loadAsync(await f.arrayBuffer());const xml=await z.file("word/document.xml").async("string");const d=new DOMParser().parseFromString(xml.replace(/<\/w:p>/g,"</w:p>\n").replace(/<w:tab\/>/g," "),"application/xml");return d.documentElement.textContent}return await f.text()}
+$("cfile").addEventListener("change",async e=>{const fs=[...e.target.files];let ok=0;for(const f of fs){$("cmsg").textContent=`«${f.name}» уншиж байна… (${ok+1}/${fs.length})`;try{const t=await readFile(f);if((await addDoc(f.name,t,+$("ctype").value))!=="fail")ok++}catch(err){$("cmsg").textContent=`«${f.name}» уншиж чадсангүй.`}}e.target.value="";if(ok)$("cmsg").textContent=`${ok} файл корпуст нэмэгдлээ.`});
+function candidates(D){
+ const heads=["бодис","цул","машин","долгион","блок","тор","бөх","бэх","коэффициент","өрөмдлөг","цав","цавшил","зарцуулалт","чулуулаг","мөргөцөг","цэнэг"];
+ const known=[...new Set(BASE.flatMap(c=>c.v.map(x=>x[0].toLowerCase())))];
+ const F=new Map();D.forEach(d=>{const w=(String(d.text||"").toLowerCase().match(/[\p{L}]+/gu)||[]);for(let i=1;i<w.length;i++){const h=heads.find(z=>w[i]===z||w[i].startsWith(z));if(!h)continue;for(const n of [2,3]){if(i-n+1<0)continue;const ph=w.slice(i-n+1,i).concat(h).join(" ");if(known.some(k=>k===ph||k.endsWith(" "+ph)||ph.endsWith(" "+k)))continue;F.set(ph,(F.get(ph)||0)+1)}}});
+ return[...F].filter(x=>x[1]>2).sort((a,b)=>b[1]-a[1]).slice(0,20);
+}
+let KW=[];
+function analyse(){
+ const D=ALLDOCS();docsUI();
+ const words=D.reduce((a,d)=>a+(+d.words||0),0);
+ const agg=BASE.map(c=>c.v.map(()=>[0,0,0,0,0]));
+ D.forEach(d=>{const g=Math.min(4,Math.max(0,+d.g||0));Object.keys(d.counts||{}).forEach(k=>{const [cn,vn]=k.split(KS);const ci=BASE.findIndex(z=>z.name===cn);if(ci<0)return;const vi=BASE[ci].v.findIndex(x=>x[0]===vn);if(vi<0)return;agg[ci][vi][g]+=Math.max(0,Math.floor(+d.counts[k]||0))})});
+ let tot=0,nd=0;const tg=[0,0,0,0,0],tn=[0,0,0,0,0];
+ const rows=BASE.map((c,ci)=>{const v=agg[ci].map(r=>r.reduce((a,b)=>a+b,0)),T=v.reduce((a,b)=>a+b,0);if(!T)return"";tot+=T;const di=v.indexOf(Math.max(...v));let H=0;v.forEach(n=>{const p=n/T;if(p>0)H-=p*Math.log(p)});const Hc=v.length>1?H/Math.log(v.length):0;nd+=T-v[di];
+  agg[ci].forEach((r,vi)=>r.forEach((n,g)=>{tg[g]+=n;if(vi!==di)tn[g]+=n}));
+  const chg=c.v[di]!==stats(c).dom;
+  return`<tr><td>${esc(c.name)}</td><td>${c.v.map((x,vi)=>v[vi]?`${esc(x[0])}: ${v[vi]} (${(v[vi]/T*100).toFixed(0)}%)`:"").filter(Boolean).join("<br>")}</td><td>${T}</td><td>${Hc.toFixed(2)}</td><td>${chg?'<span class="chip s-no">өөр</span>':"ижил"}</td></tr>`}).join("");
+ $("ctab").innerHTML=`<tr><th>Ухагдахуун</th><th>Хувилбар: тоо (pcv)</th><th>Нийт</th><th>Hc</th><th>Давамгай, үндсэнтэй</th></tr>`+(rows||'<tr><td colspan="5">Нэмэгдсэн корпуст сангийн нэр томьёо хараахан алга.</td></tr>');
+ $("cfig").innerHTML=`<div><b>${D.length}</b><span>нэмэгдсэн баримт</span></div><div><b>${(BASEW+words).toLocaleString("en").replace(/,/g," ")}</b><span>корпусын нийт үг</span></div><div><b>+${tot}</b><span>шинэ хэрэглээ</span></div><div><b style="color:var(--cu)">${tot?(nd/tot*100).toFixed(1):"0.0"}%</b><span>нэмэлтийн давамгай бус</span></div>`;
+ const mxp=Math.max(...tg.map((n,g)=>n?tn[g]/n:0),.0001);
+ $("cdg").innerHTML=GT.map((g,i)=>tg[i]?`<div class="row"><span>${g}</span><span class="tr"><i style="width:${(tn[i]/tg[i]/mxp*100).toFixed(1)}%"></i></span><span class="v">${(tn[i]/tg[i]*100).toFixed(1)}% <span class="note">${tn[i]}/${tg[i]}</span></span></div>`:"").join("")||'<p class="note">Баримт нэмэгдсэний дараа гарна.</p>';
+ const prev=$("kv").value,opts=[];BASE.forEach((c,ci)=>c.v.forEach((x,vi)=>{const n=agg[ci][vi].reduce((a,b)=>a+b,0);if(n)opts.push(`<option value="${esc(c.name+KS+x[0])}">${esc(x[0])} (${n})</option>`)}));
+ $("kv").innerHTML=opts.join("");if(prev&&[...$("kv").options].some(o=>o.value===prev))$("kv").value=prev;kwic();
+ const cd=candidates(D);$("cand").innerHTML=cd.map(x=>`<li>«${esc(x[0])}» <span class="note">${x[1]} удаа</span></li>`).join("")||'<li class="note">Нэр дэвшигч илрээгүй.</li>';
+ drawGrow();
+}
+function kwic(){const key=$("kv").value;if(!key){$("kwic").innerHTML="";return}const P=patterns().find(p=>p.c.name+KS+p.x[0]===key);if(!P){$("kwic").innerHTML="";return}const L=[];
+ for(const d of ALLDOCS()){const t=String(d.text||"");const {hits}=countText(t);hits.filter(h=>h.p.c.name+KS+h.p.x[0]===key).forEach(h=>L.push({L:t.slice(Math.max(0,h.a-60),h.a),M:t.slice(h.a,h.b),R:t.slice(h.b,h.b+60)}));if(L.length>=40)break}
+ $("kwic").innerHTML=L.slice(0,40).map(k=>`<tr><td style="text-align:right;white-space:nowrap;color:var(--mut)">…${esc(k.L.replace(/\s+/g," ").slice(-45))}</td><td style="text-align:center"><b>${esc(k.M)}</b></td><td style="text-align:left;white-space:nowrap;color:var(--mut)">${esc(k.R.replace(/\s+/g," ").slice(0,45))}…</td></tr>`).join("")}
+$("kv").onchange=kwic;
+const gr=$("grow");
+function drawGrow(){
+ const W=gr.clientWidth,H=gr.clientHeight;if(!W)return;const D=SHARED.concat(LOCAL);const pts=[BASEW];D.forEach(d=>pts.push(pts[pts.length-1]+(+d.words||0)));
+ const lm=58,rm=16,tm=24,bm=30,mx=Math.max(...pts)*1.08,n=pts.length,X=i=>lm+(n>1?i/(n-1):.5)*(W-lm-rm),Y=v=>tm+(1-v/mx)*(H-tm-bm);
+ let path=`M${X(0)},${Y(0)}`;pts.forEach((v,i)=>{path+=` L${X(i)},${Y(i?pts[i-1]:v)} L${X(i)},${Y(v)}`});path+=` L${X(n-1)},${Y(0)} Z`;
+ let g=`<path d="${path}" fill="color-mix(in srgb,var(--cu) 28%,transparent)" stroke="var(--cu)" stroke-width="2"/>`;
+ [0,mx/2].forEach(v=>g+=`<text x="${lm-8}" y="${Y(v)+4}" text-anchor="end" style="fill:var(--mut)">${Math.round(v/1000)} мянга</text>`);
+ g+=`<text x="${X(0)+4}" y="${Y(pts[0])-8}">Үндсэн корпус 240 мянган үг</text>`;
+ if(n>1)g+=`<text x="${X(n-1)}" y="${Y(pts[n-1])-8}" text-anchor="end" style="font-weight:700">${(pts[n-1]/1000).toFixed(1)} мянга</text>`;
+ g+=`<text x="${W-rm}" y="${H-8}" text-anchor="end" style="fill:var(--mut)">нэмэгдсэн баримтын дараалал</text>`;
+ gr.innerHTML=`<svg>${g}</svg>`;
+}
+const roG=new ResizeObserver(drawGrow);roG.observe(gr);
+function setView(v){VIEW=v;$("vAcc").setAttribute("aria-pressed",v==="acc");$("vBase").setAttribute("aria-pressed",v==="base");rebuild()}
+$("vAcc").onclick=()=>setView("acc");$("vBase").onclick=()=>setView("base");
+function sugUI(){$("sug").hidden=!(canW!==true&&LOCAL.length>0);$("imp").hidden=canW!==true}
+$("cPack").onclick=e=>{const pk={tool:"mining-term-interactive",v:1,docs:LOCAL.map(d=>({name:String(d.name||"").slice(0,200),g:+d.g||0,text:String(d.text||"")}))};copy(JSON.stringify(pk),e.currentTarget)};
+$("cImp").onclick=async()=>{let pk;try{pk=JSON.parse($("impx").value)}catch(e){$("impmsg").textContent="Багцын бүтэц буруу байна.";return}
+ const D=pk&&pk.tool==="mining-term-interactive"&&Array.isArray(pk.docs)?pk.docs.slice(0,20):null;if(!D||!D.length){$("impmsg").textContent="Багц хоосон эсвэл буруу байна.";return}
+ let ok=0;for(const d of D){if(typeof d.text!=="string"||!d.text.trim())continue;const r=await addDoc("Санал: "+String(d.name||"нэргүй").slice(0,180),d.text.slice(0,TMAX),Math.min(4,Math.max(0,Math.floor(+d.g||0))));if(r==="shared")ok++}
+ $("impmsg").textContent=`${ok} баримт санд нэмэгдлээ. Буруу бол жагсаалтаас хасна уу.`;$("impx").value=""};
+function modeNote(){sugUI();$("cmode").textContent=DB?(canW===false?"Та хуримтлагдсан санг харж, өөрийн бичвэрээр туршина. Таны бичвэр зөвхөн таны дэлгэцэнд тооцогдож, хадгалагдахгүй.":"Хадгалах сантай холбогдсон: нэмсэн баримт хуримтлагдаж, хуудас нээх бүрд тооцогдоно."):"Таны оруулсан бичвэр зөвхөн таны дэлгэцэнд тооцогдоно. Нийтийн корпусыг баяжуулах бол доорх «Санал болгох багц»-ыг илгээнэ үү."}
+(async()=>{
+ try{const u=await window.claude?.use?.("user");if(u){const e=await u.canEdit();canW=e===null?null:!!e}}catch(e){}
+ try{DB=await window.claude?.use?.("db")}catch(e){DB=null}
+ modeNote();if(!DB)return;
+ let timer=setTimeout(()=>{$("cmode").textContent="Хадгалах сантай холбогдож чадахгүй байна; дараа дахин нээнэ үү."},10000);
+ DB.collection("corpus").orderBy("ts","asc").onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(timer);modeNote()}SHARED=snap.docs.filter(d=>d.exists).map(d=>({...d.data(),_id:d.id}));rebuild()},err=>{clearTimeout(timer);$("cmode").textContent="Хадгалах сантай холболт тасарлаа; нэмсэн баримт зөвхөн энэ удаад тооцогдоно.";DB=null});
+})();
+function all(){figs();card();runNet();check();mx();drawZipf()}
+$("tx").value=store.get("termlab-text")||SAMPLE;
+fillJ();dg();all();analyse();
+}
+</script>
+</body>
+</html>
