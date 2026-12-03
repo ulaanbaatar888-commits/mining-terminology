@@ -98,6 +98,10 @@ table.mx{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
 details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;font-weight:600;min-height:36px}
 #js{min-height:220px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+#js[readonly]{background:color-mix(in srgb,var(--line) 25%,var(--bg))}
+.inp{width:100%;margin-top:8px;border-radius:6px;font-weight:400;font-size:16px;text-align:left;cursor:text}
+#diff ul{margin:6px 0 0;padding-left:1.2em}
+#diff .add{color:var(--ok)}#diff .del{color:var(--red)}#diff .chg{color:var(--cu)}
 footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
 @media(max-width:900px){.stage,.top{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}}
 @media(max-width:720px){.two,.chk{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:7.5em minmax(0,1fr) 6.5em;font-size:14px}}
@@ -129,7 +133,7 @@ footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
    </div>
    <aside class="card" id="card" aria-live="polite"></aside>
   </div>
-  <p class="note">Ухагдахуун дээр дарж хувилбар, давтамж, норматив статусыг харна. Норматив статус ба тодорхойлолт нь санал (хэлэлцүүлэгт).</p>
+  <p class="note">Ухагдахуун дээр дарж хувилбар, давтамж, норматив статусыг харна. Норматив статус ба тодорхойлолт нь санал (хэлэлцүүлэгт). <span id="dver"></span></p>
  </div>
 </section>
 
@@ -235,11 +239,29 @@ footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
  <div class="wrap">
   <h2>Дараагийн шат: дүрэмд суурилсан шалгагчаас машин сургалт руу</h2>
   <div class="steps" id="steps"></div>
-  <details>
-   <summary>Өгөгдөл засах (А.1-р хүснэгтийг JSON хэлбэрээр оруулах)</summary>
-   <p class="note">Ухагдахуун бүр: name, def, rel (холбоотой ухагдахууны нэр), v: [нэр, төрөл Д/З/С/Б/Т, тоо, статус rec/alw/no/tbd]. Засвар зөвхөн таны хөтөчид хадгалагдана.</p>
-   <textarea id="js" spellcheck="false"></textarea>
-   <div class="btns"><button class="btn pri" id="bApply" type="button">Хэрэглэх</button><button class="btn" id="bReset" type="button">Анхны өгөгдөл</button><button class="btn" id="bCopyJ" type="button">JSON хуулах</button><span class="note" id="jmsg"></span></div>
+  <details id="dset">
+   <summary>Өгөгдөл (А.1-р хүснэгт, JSON): харах ба өөрчлөлт санал болгох</summary>
+   <p class="note" id="dmode">Өгөгдлийг зөвхөн эзэмшигч баталж өөрчилнө. Та харах, санал илгээх боломжтой.</p>
+   <p class="note">Ухагдахуун бүр: name, def, rel (холбоотой ухагдахууны нэр), v: [нэр, төрөл Д/З/С/Б/Т, тоо, статус rec/alw/no/tbd].</p>
+   <textarea id="js" spellcheck="false" readonly></textarea>
+   <div id="diff" class="note" aria-live="polite"></div>
+   <div id="ownB" hidden>
+    <input id="dnote" class="btn inp" placeholder="Өөрчлөлтийн тайлбар (заавал), жишээ нь: «массив»-ын тоог А.1-ээр зассан" aria-label="Өөрчлөлтийн тайлбар">
+    <div class="btns"><button class="btn pri" id="bApply" type="button">Батлаад нийтлэх</button><button class="btn" id="bRevert" type="button">Одоогийн хувилбар руу буцаах</button><button class="btn" id="bOrig" type="button">Анхны өгөгдлийг ачаалах</button></div>
+    <p class="note">Ирсэн санал багцыг дээрх талбарт буулгахад өөрчлөлт нь харагдана. Шалгаад «Батлаад нийтлэх» дарахад бүх хэрэглэгчид шинэ хувилбарыг шууд харна.</p>
+   </div>
+   <div id="pubB">
+    <div class="btns"><button class="btn" id="bDraft" type="button">Өөрчлөлт санал болгох</button></div>
+    <div id="pubF" hidden>
+     <input id="pname" class="btn inp" placeholder="Таны нэр, байгууллага" aria-label="Таны нэр, байгууллага">
+     <input id="pnote" class="btn inp" placeholder="Юуг, ямар эх сурвалжид үндэслэн өөрчлөх вэ" aria-label="Саналын тайлбар">
+     <div class="btns"><button class="btn pri" id="bProp" type="button">Санал багц хуулах</button><button class="btn" id="bRevert2" type="button">Засвараа буцаах</button></div>
+     <p class="note">Дээрх JSON-д засвараа хийгээд багцыг хуулж, ulaanbaatar888@must.edu.mn хаягаар илгээнэ үү. Таны засвар өгөгдлийг өөрчлөхгүй. Эзэмшигч шалгаж баталсны дараа бүх хэрэглэгчид шинэчлэгдсэн өгөгдлийг харна.</p>
+    </div>
+   </div>
+   <div class="btns"><button class="btn" id="bCopyJ" type="button">JSON хуулах</button><span class="note" id="jmsg"></span></div>
+   <h3 style="margin-top:18px">Өөрчлөлтийн түүх</h3>
+   <ul class="fl" id="hist"><li class="note">Баталсан өөрчлөлт хараахан алга. Одоо 2026 оны өгүүллийн анхны өгөгдөл харагдаж байна.</li></ul>
   </details>
  </div>
 </section>
@@ -279,7 +301,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let C=JSON.parse(JSON.stringify(ORIG));
-try{const s=store.get("termlab-data");if(s)C=JSON.parse(s)}catch(e){}
 let sel=1,nodes=[],anim=0;
 
 function stats(c){const tot=c.v.reduce((a,x)=>a+x[2],0);const k=c.v.length;let H=0;c.v.forEach(x=>{const p=x[2]/(tot||1);if(p>0)H-=p*Math.log(p)});const Hc=k>1?H/Math.log(k):0;const dom=c.v.reduce((a,x)=>x[2]>a[2]?x:a,c.v[0]);return{tot,k,Hc,dom,nd:tot-dom[2]}}
@@ -391,10 +412,55 @@ const roZ=new ResizeObserver(drawZipf);roZ.observe(zf);
 /* steps */
 $("steps").innerHTML=[["1. Өгөгдөл","Гараар баталгаажсан 3 000 хэрэглээ, 34 хувилбар","Энэ хуудсанд",1],["2. Дүрэмд суурилсан шалгагч","Тийн ялгалтай хайлт, норматив статусаар будах","Энэ хуудсанд",1],["3. Хувилбар илрүүлэх","Корпус дээр сургасан үгийн вектороор жагсаалтад ороогүй нэрийг санал болгох","Онлайн корпус цуглуулсны дараа",0],["4. Ухагдахууныг ялгах","Контекстоор ангилах загвар: «хагарал»-ын төрлийн өөр ухагдахууныг салгах","Сургалтын өгөгдөл: 16 «хагарал»",0],["5. Үнэлгээ","Гар тоололттой харьцуулж precision, recall, F1; эргэлзээтэйг мэргэжилтэн шалгана","Идэвхтэй сургалт",0]].map(s=>`<div class="${s[3]?"on":""}"><b>${s[0]}</b>${s[1]}<br><small>${s[2]}</small></div>`).join("");
 /* data editor */
-function fillJ(){$("js").value=JSON.stringify(BASE,null,1)}
-$("bApply").onclick=()=>{try{const d=JSON.parse($("js").value);if(!Array.isArray(d)||!d.every(c=>c.name&&Array.isArray(c.v)&&c.v.length))throw 0;BASE=JSON.parse(JSON.stringify(d));sel=Math.min(sel,BASE.length-1);store.set("termlab-data",JSON.stringify(d));$("jmsg").textContent="Хэрэглэлээ.";rebuild()}catch(e){$("jmsg").textContent="JSON бүтэц буруу байна."}};
-$("bReset").onclick=()=>{BASE=JSON.parse(JSON.stringify(ORIG));store.del("termlab-data");sel=1;$("js").value=JSON.stringify(BASE,null,1);$("jmsg").textContent="Анхны өгөгдөл сэргэв.";rebuild()};
+/* dataset: owner approves, everyone sees */
+let DS={ver:0,ts:0,note:""},jDirty=false;
+const SK=["rec","alw","no","tbd"];
+const valid=d=>Array.isArray(d)&&d.length>0&&d.length<200&&d.every(c=>c&&typeof c.name==="string"&&c.name.trim()&&Array.isArray(c.v)&&c.v.length&&c.v.every(x=>Array.isArray(x)&&typeof x[0]==="string"&&typeof x[1]==="string"&&Number.isFinite(+x[2])&&+x[2]>=0&&SK.includes(x[3])));
+const clean=d=>d.map(c=>{const o={name:String(c.name).trim().slice(0,80),def:String(c.def||"").slice(0,400),rel:(Array.isArray(c.rel)?c.rel:[]).map(r=>String(r).slice(0,80)).slice(0,12),v:c.v.map(x=>[String(x[0]).trim().slice(0,80),String(x[1]).slice(0,2),Math.floor(+x[2]),x[3]])};if(c.sym)o.sym=String(c.sym).slice(0,10);if(c.ap)o.ap=1;return o});
+function parseJ(t){let o;try{o=JSON.parse(t)}catch(e){return{err:"JSON бүтэц буруу байна (таслал, хашилтаа шалгана уу)."}}
+ let meta={};if(o&&!Array.isArray(o)&&o.kind==="dataset-proposal"){meta={name:String(o.name||"").slice(0,120),note:String(o.note||"").slice(0,400)};o=o.data}
+ if(!valid(o))return{err:"Бүтэц таарахгүй: ухагдахуун бүрт name, v байх ба хувилбар бүр [нэр, төрөл, тоо, rec/alw/no/tbd] хэлбэртэй байна."};return{data:clean(o),meta}}
+function diffDS(a,b){const L=[],A=new Map(a.map(c=>[c.name,c])),B=new Map(b.map(c=>[c.name,c]));
+ b.forEach(c=>{if(!A.has(c.name))L.push(["add",`Шинэ ухагдахуун «${c.name}» (${c.v.length} хувилбар)`])});
+ a.forEach(c=>{if(!B.has(c.name))L.push(["del",`Ухагдахуун хасагдана: «${c.name}»`])});
+ b.forEach(c=>{const o=A.get(c.name);if(!o)return;const ov=new Map(o.v.map(x=>[x[0],x])),nv=new Map(c.v.map(x=>[x[0],x]));
+  if((o.def||"")!==(c.def||""))L.push(["chg",`«${c.name}»: тодорхойлолт өөрчлөгдөнө`]);
+  if(JSON.stringify(o.rel||[])!==JSON.stringify(c.rel||[]))L.push(["chg",`«${c.name}»: холбоотой ухагдахуун өөрчлөгдөнө`]);
+  c.v.forEach(x=>{const y=ov.get(x[0]);if(!y){L.push(["add",`«${c.name}»: шинэ хувилбар «${x[0]}» (${x[2]}, ${(ST[x[3]]||ST.tbd)[0]})`]);return}
+   if(+y[2]!==+x[2])L.push(["chg",`«${x[0]}»: тоо ${y[2]} болж ${x[2]}`]);
+   if(y[3]!==x[3])L.push(["chg",`«${x[0]}»: статус ${(ST[y[3]]||ST.tbd)[0]} болж ${(ST[x[3]]||ST.tbd)[0]}`]);
+   if(y[1]!==x[1])L.push(["chg",`«${x[0]}»: төрөл ${y[1]} болж ${x[1]}`])});
+  o.v.forEach(y=>{if(!nv.has(y[0]))L.push(["del",`«${c.name}»: хувилбар хасагдана «${y[0]}»`])})});
+ return L}
+function showDiff(){const r=parseJ($("js").value);if(r.err){$("diff").innerHTML=`<p style="color:var(--red)">${esc(r.err)}</p>`;return r}
+ const L=diffDS(BASE,r.data);$("diff").innerHTML=L.length?`<b>Одоогийн хувилбартай харьцуулахад ${L.length} өөрчлөлт${r.meta.name?" ("+esc(r.meta.name)+"-ийн санал)":""}:</b>${r.meta.note?`<br>Тайлбар: ${esc(r.meta.note)}`:""}<ul>${L.slice(0,40).map(x=>`<li class="${x[0]}">${esc(x[1])}</li>`).join("")}</ul>${L.length>40?`<p>…бас ${L.length-40}</p>`:""}`:(jDirty?"<p>Одоогийн хувилбараас ялгаагүй.</p>":"");
+ if(r.meta.note&&!$("dnote").value)$("dnote").value=(r.meta.name?r.meta.name+": ":"")+r.meta.note;return r}
+function fillJ(){$("js").value=JSON.stringify(BASE,null,1);jDirty=false;showDiff()}
+$("js").addEventListener("input",()=>{jDirty=true;clearTimeout(fillJ.t);fillJ.t=setTimeout(showDiff,250)});
+const isOwner=()=>!!DB&&canW===true;
+function dsUI(){const own=isOwner();$("ownB").hidden=!own;$("pubB").hidden=own;if(own)$("js").readOnly=false;else if($("pubF").hidden)$("js").readOnly=true;
+ const dt=DS.ts?new Date(+DS.ts):null,ds=dt&&!isNaN(dt)?`${dt.getFullYear()}.${String(dt.getMonth()+1).padStart(2,"0")}.${String(dt.getDate()).padStart(2,"0")}`:"";
+ const vt=DS.ver?`Өгөгдлийн хувилбар ${DS.ver}${ds?", "+ds:""}.`:"Өгөгдөл: өгүүллийн анхны хувилбар.";$("dver").textContent=vt;
+ $("dmode").textContent=own?`Та эзэмшигч: засвар хийж, батлахад бүх хэрэглэгчид шууд харна. ${vt}`:`${vt} Өгөгдлийг зөвхөн эзэмшигч баталж өөрчилнө. Та харах, өөрчлөлт санал болгох боломжтой.`}
+$("bDraft").onclick=()=>{$("pubF").hidden=false;$("js").readOnly=false;$("bDraft").hidden=true;$("js").focus()};
+$("bRevert2").onclick=$("bRevert").onclick=()=>{fillJ();$("jmsg").textContent="Одоогийн хувилбар руу буцлаа."};
+$("bOrig").onclick=()=>{$("js").value=JSON.stringify(ORIG,null,1);jDirty=true;showDiff();$("jmsg").textContent="Анхны өгөгдөл ачааллаа. Батлахаас нааш өөрчлөгдөхгүй."};
+$("bProp").onclick=e=>{const r=showDiff();if(r.err){$("jmsg").textContent=r.err;return}const L=diffDS(BASE,r.data);if(!L.length){$("jmsg").textContent="Өөрчлөлт алга. Эхлээд JSON-д засвар хийнэ үү.";return}
+ const note=$("pnote").value.trim();if(!note){$("jmsg").textContent="Саналынхаа тайлбар, эх сурвалжийг бичнэ үү.";$("pnote").focus();return}
+ copy(JSON.stringify({tool:"mining-term-interactive",kind:"dataset-proposal",base:DS.ver,name:$("pname").value.trim(),note,changes:L.map(x=>x[1]),data:r.data}),e.currentTarget);$("jmsg").textContent=`${L.length} өөрчлөлттэй багц хуулагдлаа. ulaanbaatar888@must.edu.mn хаягаар илгээнэ үү.`};
+$("bApply").onclick=async e=>{if(!isOwner())return;const r=showDiff();if(r.err){$("jmsg").textContent=r.err;return}const L=diffDS(BASE,r.data);if(!L.length){$("jmsg").textContent="Өөрчлөлт алга.";return}
+ const note=$("dnote").value.trim();if(!note){$("jmsg").textContent="Өөрчлөлтийн тайлбар бичнэ үү: түүхэнд бүх хэрэглэгчид харна.";$("dnote").focus();return}
+ const b=e.currentTarget;b.disabled=true;$("jmsg").textContent="Нийтэлж байна…";const ver=(DS.ver||0)+1,ts=Date.now(),data=JSON.stringify(r.data);
+ try{await DB.doc("dataset/current").set({data,ver,ts,note:note.slice(0,400)});try{await DB.collection("history").add({ver,ts,note:note.slice(0,400),changes:L.slice(0,60).map(x=>x[1]),n:L.length,data})}catch(err){}
+  $("dnote").value="";$("jmsg").textContent=`Хувилбар ${ver} нийтлэгдлээ (${L.length} өөрчлөлт).`}catch(err){$("jmsg").textContent="Нийтэлж чадсангүй, дахин оролдоно уу."}b.disabled=false};
 $("bCopyJ").onclick=e=>copy($("js").value,e.currentTarget);
+function histUI(H){$("hist").innerHTML=H.map(h=>{const dt=new Date(+h.ts),ds=isNaN(dt)?"":`${dt.getFullYear()}.${String(dt.getMonth()+1).padStart(2,"0")}.${String(dt.getDate()).padStart(2,"0")}`;const ch=Array.isArray(h.changes)?h.changes:[];
+ return`<li><b>Хувилбар ${esc(+h.ver||"")}</b> <span class="note">${esc(ds)} · ${esc(+h.n||ch.length)} өөрчлөлт</span><br>${esc(h.note||"")}${ch.length?`<details style="margin:4px 0 0;border:0;padding:0"><summary class="note" style="min-height:0">Өөрчлөлтүүд</summary><ul style="margin:4px 0;padding-left:1.2em;font-size:14px">${ch.slice(0,60).map(c=>`<li>${esc(c)}</li>`).join("")}</ul></details>`:""}</li>`}).join("")||'<li class="note">Баталсан өөрчлөлт хараахан алга. Одоо 2026 оны өгүүллийн анхны өгөгдөл харагдаж байна.</li>'}
+function subDS(){
+ DB.doc("dataset/current").onSnapshot(s=>{if(!s||!s.exists)return;const v=s.data()||{};let d;try{d=JSON.parse(v.data)}catch(e){return}if(!valid(d))return;
+  BASE=clean(d);DS={ver:+v.ver||0,ts:+v.ts||0,note:String(v.note||"")};sel=Math.min(sel,BASE.length-1);if(!jDirty)fillJ();else showDiff();dsUI();rebuild()},()=>{});
+ DB.collection("history").orderBy("ts","desc").limit(30).onSnapshot(s=>histUI(s.docs.filter(d=>d.exists).map(d=>d.data())),()=>{});
+}
 
 /* cumulative corpus */
 const GT=["Сурах бичиг","Үйлдвэрлэл","Эрдэм шинжилгээ","Стандарт, эрх зүй","Онлайн, бусад"];
@@ -477,11 +543,12 @@ $("cImp").onclick=async()=>{let pk;try{pk=JSON.parse($("impx").value)}catch(e){$
  const D=pk&&pk.tool==="mining-term-interactive"&&Array.isArray(pk.docs)?pk.docs.slice(0,20):null;if(!D||!D.length){$("impmsg").textContent="Багц хоосон эсвэл буруу байна.";return}
  let ok=0;for(const d of D){if(typeof d.text!=="string"||!d.text.trim())continue;const r=await addDoc("Санал: "+String(d.name||"нэргүй").slice(0,180),d.text.slice(0,TMAX),Math.min(4,Math.max(0,Math.floor(+d.g||0))));if(r==="shared")ok++}
  $("impmsg").textContent=`${ok} баримт санд нэмэгдлээ. Буруу бол жагсаалтаас хасна уу.`;$("impx").value=""};
-function modeNote(){sugUI();$("cmode").textContent=DB?(canW===false?"Та хуримтлагдсан санг харж, өөрийн бичвэрээр туршина. Таны бичвэр зөвхөн таны дэлгэцэнд тооцогдож, хадгалагдахгүй.":"Хадгалах сантай холбогдсон: нэмсэн баримт хуримтлагдаж, хуудас нээх бүрд тооцогдоно."):"Таны оруулсан бичвэр зөвхөн таны дэлгэцэнд тооцогдоно. Нийтийн корпусыг баяжуулах бол доорх «Санал болгох багц»-ыг илгээнэ үү."}
+function modeNote(){sugUI();dsUI();$("cmode").textContent=DB?(canW===false?"Та хуримтлагдсан санг харж, өөрийн бичвэрээр туршина. Таны бичвэр зөвхөн таны дэлгэцэнд тооцогдож, хадгалагдахгүй.":"Хадгалах сантай холбогдсон: нэмсэн баримт хуримтлагдаж, хуудас нээх бүрд тооцогдоно."):"Таны оруулсан бичвэр зөвхөн таны дэлгэцэнд тооцогдоно. Нийтийн корпусыг баяжуулах бол доорх «Санал болгох багц»-ыг илгээнэ үү."}
 (async()=>{
  try{const u=await window.claude?.use?.("user");if(u){const e=await u.canEdit();canW=e===null?null:!!e}}catch(e){}
  try{DB=await window.claude?.use?.("db")}catch(e){DB=null}
  modeNote();if(!DB)return;
+ try{subDS()}catch(e){}
  let timer=setTimeout(()=>{$("cmode").textContent="Хадгалах сантай холбогдож чадахгүй байна; дараа дахин нээнэ үү."},10000);
  DB.collection("corpus").orderBy("ts","asc").onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(timer);modeNote()}SHARED=snap.docs.filter(d=>d.exists).map(d=>({...d.data(),_id:d.id}));rebuild()},err=>{clearTimeout(timer);$("cmode").textContent="Хадгалах сантай холболт тасарлаа; нэмсэн баримт зөвхөн энэ удаад тооцогдоно.";DB=null});
 })();
